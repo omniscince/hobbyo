@@ -7,7 +7,10 @@
 **Hobbyo** — веб-приложение (mobile-first), которое помогает найти хобби и попробовать его без абонемента. Пользователь проходит короткую анкету, получает рекомендации, собирает **пакет пробных занятий** в разных студиях Бишкека, записывается в своё свободное время и оплачивает всё одним платежом. Студии получают новых клиентов без переписки в WhatsApp/Instagram.
 
 - Рынок: Кыргызстан, старт — Бишкек
-- Команда: FIP 13, TSI AUCA (курс ФМП). Разработчики — направление SEST (Эмир `omniscince`, Саид `SaidS`)
+- Команда: FIP 13, TSI AUCA (курс ФМП). Разработчики — направление SEST:
+  - **Эмир** (`omniscince`) — бэкенд: Django + DRF, API, бизнес-логика, деплой
+  - **Саид** (`SaidS`) — фронтенд: React + TypeScript + Tailwind; помогает с проектированием БД (PostgreSQL)
+  - Дизайн — направление DHT (Figma)
 - Запуск: **март 2027** с 20 студиями-партнёрами. MVP должен быть готов к **концу февраля 2027**
 - Подробная документация: `docs/` (карточка проекта, ТЗ v1.1, контекстная диаграмма, use cases), диаграммы в `diagrams/`, дизайн в `Design/` + Figma (`Design/link.txt`)
 
@@ -53,36 +56,79 @@
 
 ## 4. Стек и правила кода
 
-- **Python 3.12, Django 5**, PostgreSQL 16 (локально можно SQLite)
-- Серверный рендеринг: Django templates + немного vanilla JS; HTMX — по желанию для частичных обновлений (корзина, слоты)
-- Стили: свой CSS с переменными (см. §8), mobile-first, ширины 360–1920 px
-- Язык интерфейса: русский (тексты держать через `gettext`, чтобы потом добавить EN/KG)
-- Время: `TIME_ZONE = "Asia/Bishkek"`, `USE_TZ = True`
-- Валюта: **сом (KGS)**, суммы хранить в `DecimalField` или целых тыйынах. В дизайне стоит «₽» — это заглушка, выводить «сом»
-- Фоновые задачи (напоминания): management command + cron или Celery/RQ — на MVP хватит cron-команды раз в 10 минут
-- Внешние сервисы — только через интерфейсы-адаптеры с фейковой реализацией для разработки:
-  - `payments`: `PaymentProvider` с методами `create_payment`, `get_status`, `refund`; `FakeProvider` для dev. Реальный провайдер (MBank / Элсом / O!Деньги) подключается позже
-  - `sms`: `SmsBackend` (dev — вывод кода в консоль)
-  - email: `django.core.mail` (dev — console backend)
-- Секреты только в `.env` (django-environ), `.env` и `db.sqlite3` в `.gitignore`
-- Пароли — стандартный хешер Django; после 5 неудачных входов блок на 15 минут
-- **Стиль кода:** без inline-комментариев, читаемость важнее краткости, понятные имена; type hints где уместно
-- Тесты: pytest + pytest-django; покрыть бизнес-правила из §6 и критерии приёмки из §10
-- Git: ветки `feature/...`, коммиты в стиле `feat:`, `fix:`, `docs:`, `refactor:`; в `main` через pull request
+Архитектура: **отдельный бэкенд (REST API) + отдельный фронтенд (SPA/PWA)** в одном репозитории. Тот же API позже используют мобильные приложения (React Native / Expo, год 2).
 
-### Предлагаемая структура
+### Бэкенд — `backend/`
+- **Python 3.12, Django 5, Django REST Framework**
+- **PostgreSQL 16** (и в разработке тоже, через Docker — не SQLite, чтобы совпадало с продом)
+- Авторизация: **djangorestframework-simplejwt** (access 15 мин + refresh 7 дней), заголовок `Authorization: Bearer <token>`
+- Документация API: **drf-spectacular** → схема `/api/schema/`, Swagger UI `/api/docs/`
+- **django-cors-headers** (в dev разрешить `http://localhost:5173`), **django-environ** для `.env`, **django-filter** для фильтров списков
+- Права доступа по ролям: permission-классы `IsUser`, `IsStudioOwner`; админка — стандартный Django admin `/admin/`
+- Пагинация: `PageNumberPagination`, 20 на страницу
+- Время: `TIME_ZONE = "Asia/Bishkek"`, `USE_TZ = True`; в API даты в ISO 8601 с таймзоной
+- Валюта: **сом (KGS)**, `DecimalField(max_digits=10, decimal_places=2)`. В дизайне стоит «₽» — это заглушка
+- Фоновые задачи: management commands по cron раз в 10 минут (`send_reminders`, `complete_finished_bookings`); Celery + Redis — только когда понадобится
+- Внешние сервисы — только через адаптеры с фейковой реализацией для разработки:
+  - `payments`: `PaymentProvider` (`create_payment`, `get_status`, `refund`), dev — `FakeProvider`; реальный (MBank / Элсом / O!Деньги) позже. Подтверждение оплаты — через webhook
+  - `sms`: `SmsBackend`, dev — код в консоль
+  - email: `django.core.mail`, dev — console backend
+- Пароли — хешер Django; 5 неудачных входов → блок на 15 минут (django-axes или своя проверка)
+- Производительность: индексы на `Slot.starts_at`, `Booking.user`, `Booking.slot`; `select_related` / `prefetch_related` против N+1; кеш для категорий и хобби
+- Тесты: **pytest + pytest-django + factory_boy**; покрыть §6 и §10; покрытие ≥ 60%
+- Линтер/формат: **ruff** + **black**
+
+### Фронтенд — `frontend/`
+- **Vite + React 18 + TypeScript** (strict)
+- **Tailwind CSS**: цвета, радиусы, шрифты из Figma — токенами в `tailwind.config`
+- **React Router**: таб-бар Главная · Мой пакет · ИИ-ассистент · Уведомления · Избранное; отдельные разделы для кабинета студии
+- **TanStack Query** для запросов и кеша; HTTP-клиент на `fetch` с подстановкой JWT и авто-refresh
+- Типы API генерировать из схемы бэка: **openapi-typescript** (`npm run gen:api` → `src/api/schema.d.ts`), руками типы ответов не писать
+- Пока эндпоинта нет — моки через **MSW**
+- Формы: **react-hook-form + zod**
+- **PWA** (vite-plugin-pwa): иконки, манифест, установка на главный экран
+- Линтер/формат: ESLint + Prettier
+- Адрес API в `VITE_API_URL`
+
+### Общие правила
+- **Стиль кода:** без inline-комментариев, читаемость важнее краткости, понятные имена; type hints в Python
+- Язык интерфейса: русский, все строки в одном месте (`frontend/src/i18n/ru.ts`), чтобы потом добавить EN/KG
+- Секреты только в `.env`; `.env`, `node_modules`, `dist`, `media` — в `.gitignore`
+- Git: ветки `feature/...`, коммиты `feat:`, `fix:`, `docs:`, `refactor:`; в `main` только через pull request; CI (GitHub Actions): тесты бэка + сборка и линтер фронта
+- **Контракт API первичен:** сначала договориться об эндпоинте и JSON (§13), потом бэк и фронт делают параллельно
+
+### Структура репозитория
 ```
-hobbyo/            настройки проекта
-accounts/          User (роль), подтверждение телефона, вход
-catalog/           Category, Hobby, PackageTier
-survey/            Survey (анкета), расчёт рекомендаций
-schedule/          FreeWindow (личный график)
-studios/           Studio, Lesson (занятие), Slot, кабинет студии
-booking/           Cart/Order (пакет), Booking, правила записи и отмены
-payments/          Payment, адаптеры провайдеров, расчёт комиссии
-notifications/     email/SMS, команда отправки напоминаний
-templates/ static/
+backend/
+  config/            settings, urls, wsgi
+  accounts/          User (роль), подтверждение телефона, JWT
+  catalog/           Category, Hobby, PackageTier
+  survey/            Survey, расчёт рекомендаций
+  schedule/          FreeWindow
+  studios/           Studio, Lesson, Slot, кабинет студии
+  booking/           Order (пакет), Booking, правила записи и отмены
+  payments/          Payment, StudioPayout, адаптеры провайдеров, webhook
+  notifications/     email/SMS, команды напоминаний
+  manage.py  requirements.txt  pytest.ini
+frontend/
+  src/
+    api/             клиент, schema.d.ts, хуки TanStack Query
+    components/      UI-компоненты (кнопки, карточки, таб-бар)
+    pages/           экраны (§7)
+    studio/          кабинет студии
+    i18n/  mocks/  styles/
+  index.html  vite.config.ts  tailwind.config.ts
+docker-compose.yml   postgres + backend (+ nginx в проде)
+.github/workflows/   CI
 ```
+
+### Локальный запуск (целевой)
+- `docker compose up db` — PostgreSQL
+- `cd backend && python manage.py migrate && python manage.py loaddata seed && python manage.py runserver`
+- `cd frontend && npm i && npm run dev` → http://localhost:5173
+
+### Прод
+DigitalOcean droplet, Docker Compose: Postgres + Gunicorn (Django) + Nginx. Nginx отдаёт собранный фронт (`frontend/dist`) и проксирует `/api/` и `/admin/` в Django. HTTPS — Let's Encrypt. Ежедневный `pg_dump` по cron, хранение 30 дней. Фото — `media/` на сервере, позже DigitalOcean Spaces.
 
 ## 5. Модель данных
 
@@ -117,7 +163,7 @@ templates/ static/
 
 ## 7. Экраны
 
-По дизайну (Figma + `Design/*.png`), мобильные, таб-бар снизу: **Главная · Мой пакет · ИИ-ассистент · Уведомления · Избранное**; сверху логотип, поиск, профиль.
+Делает фронтенд (React). По дизайну (Figma + `Design/*.png`), мобильные, таб-бар снизу: **Главная · Мой пакет · ИИ-ассистент · Уведомления · Избранное**; сверху логотип, поиск, профиль.
 
 1. **Онбординг «Что тебя интересует?»** (`questions_page.png`) — сетка категорий (Рисование, Спорт, Вязание, Йога, Кулинария, Фотография, Танцы, Музыка, Шахматы), мультивыбор, кнопка «Выбрать →». Далее остальные вопросы анкеты
 2. **Главная** (`main_page.png`) — приветствие с гномиком, «Каталог хобби» (горизонтальные карточки с фото и сердечком), блок «Твой пакет» с превью и кнопкой «Оплатить»
@@ -173,11 +219,66 @@ templates/ static/
 
 ## 12. С чего начать
 
-1. Каркас проекта, приложения из §4, `.env`, настройки, `pytest`
-2. Модели §5 + миграции + Django admin + фикстуры: категории из дизайна, ~15 хобби, 5–10 тестовых студий Бишкека со слотами на 2 недели, 3 тарифа
-3. Регистрация/вход/код → анкета → рекомендации
-4. Личный график → подбор слотов
-5. Пакет → оплата (FakeProvider) → записи → мои записи → отмена
-6. Кабинет студии
-7. Напоминания (management command)
-8. Вёрстка по Figma, затем тесты по §10
+### Бэкенд (Эмир)
+1. Каркас `backend/`, приложения из §4, `.env`, Docker с Postgres, pytest, ruff
+2. Модели §5 + миграции + Django admin + фикстура `seed`: категории из дизайна, ~15 хобби, 5–10 тестовых студий Бишкека со слотами на 2 недели, 3 тарифа
+3. drf-spectacular + JWT — сразу отдать фронту Swagger
+4. Auth (регистрация, код, логин) → анкета → рекомендации
+5. Свободные окна → подбор слотов
+6. Пакет → checkout (FakeProvider) → webhook → записи → мои записи → отмена
+7. Кабинет студии
+8. Команды напоминаний и автозавершения; тесты по §10
+
+### Фронтенд (Саид)
+1. Каркас `frontend/`: Vite + React + TS + Tailwind (токены из Figma) + Router + TanStack Query + MSW
+2. Таб-бар и общий layout, генерация типов из `/api/schema/`
+3. Регистрация / вход / код → онбординг-анкета → главная с каталогом
+4. «Мой пакет» с тарифами → выбор слотов → оплата → экран успеха
+5. ИИ-ассистент: на MVP — выбор свободных окон в календаре
+6. Мои записи + отмена, профиль
+7. Кабинет студии (макеты нужно дорисовать)
+8. PWA
+
+## 13. Контракт API (черновик, v1)
+
+Все пути с префиксом `/api/`. Ответы JSON, ошибки — `{"detail": "...", "code": "..."}` или ошибки полей DRF. Списки пагинированы: `{"count", "next", "previous", "results"}`.
+
+**Auth**
+- `POST auth/register/` — `{phone, name, email, password, role}` → отправляет SMS-код
+- `POST auth/verify-phone/` — `{phone, code}`
+- `POST auth/login/` — `{phone, password}` → `{access, refresh}`
+- `POST auth/refresh/` — `{refresh}` → `{access}`
+- `GET me/` — профиль текущего пользователя
+
+**Каталог**
+- `GET categories/`
+- `GET hobbies/?category=&search=` · `GET hobbies/{id}/`
+- `GET package-tiers/`
+
+**Анкета и рекомендации**
+- `GET / PUT me/survey/`
+- `GET me/recommendations/` → `[{hobby, match_percent, studios_count}]`
+
+**Личный график и слоты**
+- `GET / POST me/free-windows/` · `PATCH / DELETE me/free-windows/{id}/`
+- `GET hobbies/{id}/slots/?fit_schedule=true` → `[{id, studio, lesson, starts_at, duration_min, price, free_places, fits_schedule}]`
+
+**Пакет и оплата**
+- `GET me/package/` — текущий черновик пакета
+- `PUT me/package/` — `{tier_id}`
+- `POST me/package/items/` — `{slot_id}` · `DELETE me/package/items/{id}/`
+- `POST me/package/checkout/` → `{payment_url}`
+- `POST payments/webhook/` — колбэк провайдера
+
+**Записи**
+- `GET me/bookings/?status=upcoming|past|cancelled`
+- `POST me/bookings/{id}/cancel/`
+- `GET me/bookings/{id}/ics/` (Should)
+
+**Кабинет студии**
+- `GET / PUT studio/profile/`
+- `GET / POST studio/lessons/` · `PATCH / DELETE studio/lessons/{id}/`
+- `GET / POST studio/slots/` — `{lesson_id, starts_at, repeat_weekly, weeks}` · `POST studio/slots/{id}/cancel/`
+- `GET studio/slots/{id}/participants/`
+
+Менять контракт — только с согласия обоих, с обновлением этого раздела.

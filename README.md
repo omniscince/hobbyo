@@ -34,4 +34,5 @@ java -jar plantuml.jar -charset UTF-8 -tpng diagrams/*.puml
 
 ## Планируемый стек
 
-Python 3.12 · Django 5 · PostgreSQL 16 · адаптивный веб-интерфейс (mobile-first)
+Бэкенд: Python 3.12 · Django 5 · Django REST Framework · PostgreSQL 16
+Фронтенд: React 18 · TypeScript · Tailwind CSS · PWA (mobile-first)
