@@ -1,0 +1,31 @@
+@reference "../../assets/styles/global.css";
+
+.hobbyo-modal {
+  @apply fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[24rem] overflow-auto rounded-[1.75rem] bg-transparent p-0 text-ink;
+}
+
+.hobbyo-modal::backdrop {
+  @apply bg-[#302018]/35;
+}
+
+.hobbyo-modal__body {
+  @apply grid gap-4 rounded-[1.75rem] bg-paper p-5;
+}
+
+.hobbyo-modal__header {
+  @apply flex items-center justify-between gap-2 text-xl font-semibold;
+}
+
+.hobbyo-modal__header button {
+  @apply grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-sand text-2xl text-ink;
+}
+
+.hobbyo-modal__body form,
+.hobbyo-modal__body label {
+  @apply grid gap-3;
+}
+
+.hobbyo-modal__body input:not([type="checkbox"]),
+.hobbyo-modal__body textarea {
+  @apply w-full rounded-xl border border-line bg-white/65 px-3 py-2;
+}

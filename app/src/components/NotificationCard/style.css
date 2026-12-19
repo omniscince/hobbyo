@@ -1,0 +1,26 @@
+@reference "../../assets/styles/global.css";
+
+.notification-card {
+  @apply flex min-h-[clamp(100px,29vw,127px)] items-center gap-[clamp(8px,2.7vw,12px)] rounded-[1.8rem] bg-[#f1dfd9] p-[clamp(10px,3.4vw,15px)] text-body;
+  box-shadow: 0 3px 4px #30252058;
+}
+
+a.notification-card:hover {
+  @apply bg-[#ecd8d0];
+}
+
+.notification-card__photo {
+  @apply block aspect-square w-[clamp(60px,22vw,98px)] shrink-0 overflow-hidden rounded-[1.35rem] bg-[#e4e5dd];
+}
+
+.notification-card__photo img {
+  @apply block h-full w-full object-cover;
+}
+
+.notification-card__copy {
+  @apply grid min-w-0 gap-1 text-[clamp(0.72rem,3.7vw,1rem)] leading-[1.25];
+}
+
+.notification-card__copy strong {
+  @apply text-[clamp(0.9rem,4.55vw,1.25rem)] font-semibold;
+}

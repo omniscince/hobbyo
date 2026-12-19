@@ -1,0 +1,17 @@
+@reference "../../assets/styles/global.css";
+
+.hobbyo-button {
+  @apply inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-center text-[clamp(1rem,4.8vw,1.3125rem)] leading-tight font-semibold transition-colors;
+}
+
+.hobbyo-button--primary {
+  @apply bg-terracotta text-white hover:bg-terracotta-dark;
+}
+
+.hobbyo-button--secondary {
+  @apply bg-sand text-muted hover:bg-[#e9d7c8];
+}
+
+.hobbyo-button:disabled {
+  @apply cursor-default opacity-45;
+}

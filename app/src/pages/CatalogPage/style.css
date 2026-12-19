@@ -1,0 +1,45 @@
+@reference "../../assets/styles/global.css";
+
+.catalog-page {
+  @apply grid content-start gap-4 px-[5.5%] py-5;
+}
+
+.catalog-page h1 {
+  @apply text-[clamp(1.5rem,7vw,2rem)] font-bold;
+}
+
+.catalog-page__search {
+  @apply flex min-h-12 items-center gap-3 rounded-2xl bg-shell px-3;
+}
+
+.catalog-page__search img {
+  @apply w-5;
+}
+
+.catalog-page__search input {
+  @apply min-h-10 flex-1;
+}
+
+.catalog-page__filters {
+  @apply flex flex-wrap gap-2;
+}
+
+.catalog-page__filters button {
+  @apply min-h-9 cursor-pointer rounded-full bg-sand px-3 text-sm hover:bg-[#ead4c6];
+}
+
+.catalog-page__filters button[aria-pressed="true"] {
+  @apply bg-terracotta-dark text-white;
+}
+
+.catalog-page__grid {
+  @apply grid grid-cols-2 gap-x-3 gap-y-4;
+}
+
+.catalog-page__empty {
+  @apply grid gap-3 py-6 text-body;
+}
+
+.catalog-page__empty a {
+  @apply font-semibold text-terracotta-dark underline;
+}

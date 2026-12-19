@@ -1,0 +1,67 @@
+@reference "../../assets/styles/global.css";
+
+.mobile-layout {
+  @apply mx-auto grid h-dvh w-full max-w-[440px] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-canvas;
+  --hobbyo-header-height: 82px;
+  --hobbyo-nav-height: 84px;
+}
+
+.mobile-layout__header {
+  @apply z-10 flex items-center justify-between bg-shell py-3 pr-[clamp(1.25rem,8.5vw,2.625rem)] pl-3.5;
+  min-height: calc(var(--hobbyo-header-height) + env(safe-area-inset-top));
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.mobile-layout__brand {
+  @apply flex min-h-11 items-center;
+}
+
+.mobile-layout__brand img {
+  @apply h-10 w-[118px] object-contain;
+}
+
+.mobile-layout__actions {
+  @apply flex items-center gap-2;
+}
+
+.mobile-layout__actions a {
+  @apply grid size-11 place-items-center rounded-full hover:bg-sand;
+}
+
+.mobile-layout__main {
+  @apply min-w-0 overflow-x-hidden overflow-y-auto overscroll-y-contain;
+  scrollbar-width: none;
+}
+
+.mobile-layout__nav {
+  @apply z-10 grid grid-cols-5 bg-shell px-1.5 pt-2 text-terracotta;
+  min-height: calc(var(--hobbyo-nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2px 4px #49342a21;
+}
+
+.mobile-layout__nav-link {
+  @apply flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl text-center leading-tight font-semibold hover:bg-sand;
+  font-size: clamp(8px, 2.2vw, 9.5px);
+}
+
+.mobile-layout__nav-link[aria-current="page"] {
+  @apply text-terracotta-dark;
+}
+
+.mobile-layout__nav-icon {
+  @apply grid h-8 place-items-center;
+}
+
+@media (max-width: 375px) {
+  .mobile-layout {
+    --hobbyo-header-height: 66px;
+    --hobbyo-nav-height: 67px;
+  }
+}
+
+@media (min-width: 520px) {
+  .mobile-layout {
+    box-shadow: 0 0 45px #644f3924;
+  }
+}

@@ -1,0 +1,38 @@
+@reference "../../assets/styles/global.css";
+
+.hobby-card {
+  @apply relative min-w-0 rounded-[1.75rem] bg-[#f5f5f5] text-body;
+  --hobby-card-image: clamp(118px, 37vw, 163px);
+  box-shadow: 0 4px 9px #33251936;
+}
+
+.hobby-card__link {
+  @apply block h-full overflow-hidden rounded-[inherit] hover:bg-[#fffaf6];
+}
+
+.hobby-card__photo {
+  @apply block w-full object-cover;
+  height: var(--hobby-card-image);
+}
+
+.hobby-card__copy {
+  @apply min-h-[clamp(82px,24vw,106px)] p-[clamp(8px,2.7vw,12px)] pt-1.5;
+}
+
+.hobby-card__copy h3 {
+  @apply text-[clamp(0.875rem,3.8vw,1.0625rem)] leading-tight font-semibold;
+}
+
+.hobby-card__copy p {
+  @apply text-[clamp(0.75rem,3.2vw,0.875rem)] leading-tight text-muted;
+}
+
+.hobby-card__favorite {
+  @apply absolute left-0 z-10 grid size-11 cursor-pointer place-items-center rounded-full text-[1.7rem] text-[#ffb69f];
+  top: calc(var(--hobby-card-image) - 37px);
+  filter: drop-shadow(0 1px 2px #332519);
+}
+
+.hobby-card__favorite img {
+  @apply w-[20px];
+}

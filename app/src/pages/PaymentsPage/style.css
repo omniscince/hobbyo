@@ -1,0 +1,104 @@
+@reference "../../assets/styles/global.css";
+
+.payments-page {
+  @apply min-h-full pb-6;
+  background: linear-gradient(#fbede2, #faf0e7 71%, #faf1e8);
+}
+
+.payments-page__hero {
+  @apply relative isolate overflow-hidden pt-1 text-center;
+  min-height: clamp(197px,60vw,264px);
+}
+
+.payments-page__hero h1 {
+  @apply relative z-10 text-[clamp(1.2rem,6.55vw,1.82rem)] font-bold tracking-[-0.02em];
+}
+
+.payments-page__gnome {
+  @apply pointer-events-none absolute bottom-0 left-[3%] w-[45%] select-none;
+  mask-image: linear-gradient(to right, transparent, black 5% 94%, transparent);
+}
+
+.payments-page__bubble {
+  @apply absolute right-[3.5%] bottom-[19%] w-[48%] rounded-[clamp(26px,9vw,40px)] border border-[#e9dbce] bg-shell px-[4.3%] py-[clamp(12px,4.2vw,19px)] text-left text-[clamp(0.68rem,3.6vw,1rem)] leading-[1.31] font-medium;
+  box-shadow: 0 1px 5px #4e3f3432;
+}
+
+.payments-page__bubble::after {
+  @apply absolute -bottom-2 left-6 size-4 rounded-br-md bg-shell content-[''];
+  transform: skewY(-27deg);
+}
+
+.payments-page__wallet {
+  @apply mx-[1.4%] rounded-[3rem] bg-shell px-[6.7%] pt-5 pb-4;
+}
+
+.payments-page__wallet-header {
+  @apply flex items-center justify-between text-[clamp(0.875rem,4vw,1.125rem)] font-semibold;
+}
+
+.payments-page__wallet-header button {
+  @apply grid size-11 cursor-pointer place-items-center rounded-full text-base tracking-wider hover:bg-sand;
+}
+
+.payments-page__card {
+  @apply relative mx-auto my-1.5 w-[91%] overflow-hidden rounded-[clamp(15px,5vw,23px)];
+  box-shadow: 0 4px 8px #83513d32;
+}
+
+.payments-page__card img {
+  @apply block w-full;
+}
+
+.payments-page__card span {
+  @apply absolute bottom-[10%] left-[21%] rounded-sm bg-[#c97862] px-0.5 text-[clamp(0.875rem,4.35vw,1.1875rem)] leading-tight font-medium text-white;
+}
+
+.payments-page__actions {
+  @apply mt-[clamp(12px,3.6vw,16px)] grid grid-cols-4 gap-[clamp(4px,2.1vw,9px)];
+}
+
+.payments-page__actions button {
+  @apply mx-auto flex w-full cursor-pointer flex-col items-center gap-1.5 rounded-xl text-center text-[clamp(0.56rem,2.8vw,0.78rem)] leading-tight font-medium hover:bg-sand;
+}
+
+.payments-page__actions img {
+  @apply h-auto w-[clamp(42px,14vw,62px)] rounded-xl;
+}
+
+.payments-page__checkout {
+  @apply mx-[3%] mt-[clamp(20px,6.3vw,28px)] grid gap-2 text-center;
+}
+
+.payments-page__checkout > .hobbyo-button {
+  @apply min-h-[clamp(46px,12.7vw,56px)] text-[clamp(0.875rem,4.5vw,1.25rem)];
+}
+
+.payments-page__checkout img {
+  @apply h-[21px] w-auto rounded-sm;
+}
+
+.payments-page__checkout p,
+.payments-page__empty {
+  @apply py-2 text-sm text-muted;
+}
+
+.payments-page__history li {
+  @apply flex items-baseline justify-between gap-3 border-b border-line py-2 text-sm;
+}
+
+.payments-page__history time {
+  @apply block text-xs text-muted;
+}
+
+.payments-page__history strong {
+  @apply shrink-0;
+}
+
+.payments-page__setting {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.payments-page__setting input {
+  @apply size-5 accent-terracotta-dark;
+}

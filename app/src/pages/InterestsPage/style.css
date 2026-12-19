@@ -1,0 +1,67 @@
+@reference "../../assets/styles/global.css";
+
+.interests-page {
+  @apply isolate flex min-h-full flex-col;
+}
+
+.interests-page__hero {
+  @apply relative flex-1;
+  min-height: clamp(242px, 77.5vw, 341px);
+  background: url('../../assets/images/hobbyo/interests-shapes.svg') center bottom / 100% 100% no-repeat;
+}
+
+.interests-page__intro {
+  @apply relative z-10 w-fit pl-[6.6%];
+  padding-top: clamp(48px, 17vw, 78px);
+}
+
+.interests-page__intro h1 {
+  @apply text-[clamp(1.7rem,8.7vw,2.375rem)] leading-[1.02] font-bold tracking-[-0.025em];
+}
+
+.interests-page__intro p {
+  @apply mt-2.5 text-[clamp(0.875rem,4.15vw,1.125rem)] leading-[1.23] font-medium text-body;
+}
+
+.interests-page__gnome {
+  @apply pointer-events-none absolute right-[2.5%] bottom-[-8px] z-20 w-[57%] select-none;
+}
+
+.interests-page__panel {
+  @apply relative grid gap-3.5 rounded-t-[3.125rem] border-t border-white/55 bg-paper px-2 pb-2 pt-[clamp(16px,6.6vw,30px)];
+}
+
+.interests-page__grid {
+  @apply grid grid-cols-3 gap-[clamp(4px,1.55vw,7px)];
+}
+
+.interests-page__grid button {
+  @apply relative flex aspect-[1.29] w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[29%] px-1 text-[clamp(0.625rem,3.2vw,0.91rem)] leading-none font-medium text-[#38291f] hover:brightness-95;
+  background: var(--tile);
+}
+
+.interests-page__grid button[aria-pressed="true"] {
+  @apply ring-2 ring-terracotta ring-inset;
+}
+
+.interests-page__grid button[aria-pressed="true"]::after {
+  @apply absolute top-1 right-1 grid size-[clamp(13px,4vw,18px)] place-content-center rounded-full bg-terracotta-dark text-[10px] text-white content-['✓'];
+}
+
+.interests-page__grid img {
+  @apply h-[66%] w-[69%] object-contain;
+}
+
+.interests-page__grid [data-interest="drawing"] { --tile: #f3e1d5; }
+.interests-page__grid [data-interest="sport"] { --tile: #efdbda; }
+.interests-page__grid [data-interest="knitting"] { --tile: #f3e0d9; }
+.interests-page__grid [data-interest="yoga"] { --tile: #f7e6d4; }
+.interests-page__grid [data-interest="cooking"] { --tile: #f2e1da; }
+.interests-page__grid [data-interest="photography"] { --tile: #f8dfcb; }
+.interests-page__grid [data-interest="dance"] { --tile: #f9dfd2; }
+.interests-page__grid [data-interest="music"] { --tile: #f1dfdb; }
+.interests-page__grid [data-interest="chess"] { --tile: #f7e7da; }
+
+.interests-page__submit {
+  @apply mx-auto min-h-[clamp(48px,14vw,62px)] w-[88%];
+}

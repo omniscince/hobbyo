@@ -1,0 +1,107 @@
+@reference "../../assets/styles/global.css";
+
+.package-page {
+  @apply flex min-h-full flex-col text-body;
+}
+
+.package-page__banner {
+  @apply relative flex flex-1 items-center justify-center px-[4.8%] pt-4;
+  min-height: clamp(188px, 63vw, 277px);
+  background: url('../../assets/images/hobbyo/package-shapes.svg') center / 100% 100% no-repeat;
+}
+
+.package-page__banner > a {
+  @apply w-full;
+}
+
+.package-page__panel {
+  @apply relative rounded-t-[3rem] border-t border-white/65 bg-paper px-[3.6%] pt-[clamp(17px,5.2vw,23px)] pb-[clamp(20px,7.2vw,32px)];
+  background-image: radial-gradient(ellipse at 25% -35%, #c7b6a329, transparent 65%);
+}
+
+.package-page__heading {
+  @apply px-[3%];
+}
+
+.package-page__heading h1 {
+  @apply text-[clamp(1.75rem,8.7vw,2.4rem)] leading-[1.13] font-bold tracking-[-0.025em];
+}
+
+.package-page__heading p {
+  @apply mt-2 text-[clamp(0.8125rem,4.15vw,1.125rem)] font-medium text-muted;
+}
+
+.package-page__selection {
+  @apply grid place-items-center;
+  min-height: clamp(126px, 40vw, 176px);
+}
+
+.package-page__add {
+  @apply grid size-[clamp(55px,17vw,75px)] place-items-center rounded-full bg-[#f1dfd6] text-[1.7rem] font-light text-muted hover:bg-[#ebd6cd];
+}
+
+.package-page__lessons {
+  @apply grid grid-cols-3 items-center gap-x-[clamp(15px,9.5vw,45px)] gap-y-1.5;
+}
+
+.package-page__lessons a {
+  @apply block rounded-full hover:ring-2 hover:ring-terracotta;
+}
+
+.package-page__lessons img {
+  @apply aspect-square w-[clamp(41px,12vw,54px)] rounded-full object-cover;
+}
+
+.package-page__lessons[data-count="3"] {
+  @apply gap-1;
+}
+
+.package-page__lessons[data-count="3"] img {
+  @apply w-[clamp(58px,17vw,76px)];
+}
+
+.package-page__plans {
+  @apply grid grid-cols-3 gap-[clamp(3px,1.1vw,5px)];
+}
+
+.package-page__label,
+.package-page__option input {
+  @apply sr-only;
+}
+
+.package-page__option label {
+  @apply relative flex min-h-[clamp(83px,23.6vw,104px)] cursor-pointer flex-col justify-center rounded-[clamp(15px,5vw,23px)] border-[1.5px] border-body p-[clamp(5px,2vw,9px)] text-[clamp(0.64rem,3.4vw,0.94rem)] leading-tight;
+}
+
+.package-page__option label:hover {
+  @apply bg-white/35;
+}
+
+.package-page__option:nth-of-type(2) label strong {
+  @apply text-[clamp(0.58rem,2.95vw,0.835rem)];
+}
+
+.package-page__option label span {
+  @apply mt-0.5 text-muted;
+}
+
+.package-page__option label b {
+  @apply mt-2 text-[clamp(0.95rem,5.2vw,1.4375rem)] font-semibold;
+}
+
+.package-page__option input:checked + label {
+  @apply border-terracotta;
+}
+
+.package-page__option input:checked + label::after {
+  @apply absolute top-1.5 right-1.5 grid size-[13px] place-content-center rounded-full bg-terracotta-dark text-[9px] text-white content-['✓'];
+}
+
+.package-page__option input:focus-visible + label {
+  outline: 2px solid var(--color-terracotta-dark);
+  outline-offset: 2px;
+}
+
+.package-page__pay {
+  @apply mx-auto mt-[clamp(24px,8.9vw,39px)] flex min-h-[clamp(48px,13.6vw,60px)] w-[97%];
+}

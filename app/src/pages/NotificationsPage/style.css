@@ -1,0 +1,13 @@
+@reference "../../assets/styles/global.css";
+
+.notifications-page {
+  @apply grid content-start gap-5 px-[5.5%] py-5;
+}
+
+.notifications-page h1 {
+  @apply text-[clamp(1.5rem,7vw,2rem)] font-bold;
+}
+
+.notifications-page > p {
+  @apply text-sm text-muted;
+}

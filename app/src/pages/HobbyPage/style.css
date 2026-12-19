@@ -1,0 +1,25 @@
+@reference "../../assets/styles/global.css";
+
+.hobby-page {
+  @apply grid content-start gap-4 px-[5.5%] py-4;
+}
+
+.hobby-page__back {
+  @apply flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-terracotta-dark;
+}
+
+.hobby-page__back img {
+  @apply w-5;
+}
+
+.hobby-page__photo {
+  @apply aspect-[4/3] w-full rounded-[1.75rem] object-cover;
+}
+
+.hobby-page h1 {
+  @apply text-3xl leading-tight font-bold;
+}
+
+.hobby-page p {
+  @apply pb-2 text-lg text-body;
+}

@@ -1,0 +1,107 @@
+@reference "../../assets/styles/global.css";
+
+.home-page {
+  @apply flex min-h-full flex-col;
+}
+
+.home-page__hero {
+  @apply relative shrink-0 overflow-hidden px-[5.5%] text-ink;
+  min-height: clamp(192px, 58.6vw, 258px);
+  padding-top: clamp(64px, 21vw, 94px);
+  background: url('../../assets/images/hobbyo/home-shapes.svg') center / 100% 100% no-repeat;
+}
+
+.home-page__back {
+  @apply absolute top-[5%] left-1 grid size-11 place-items-center rounded-full hover:bg-sand;
+}
+
+.home-page__hero h1 {
+  @apply relative z-10 text-[clamp(1.85rem,8.7vw,2.375rem)] leading-[1.06] font-bold tracking-[-0.02em];
+}
+
+.home-page__hero p {
+  @apply relative z-10 text-[clamp(0.8125rem,4.12vw,1.125rem)] leading-[1.19] font-medium text-body;
+}
+
+.home-page__gnome {
+  @apply pointer-events-none absolute right-[6%] -bottom-[23%] w-[38%] select-none;
+}
+
+.home-page__panel {
+  @apply relative flex-1 rounded-t-[3rem] border-t border-white/65 bg-paper pt-[clamp(12px,3.5vw,15px)] pb-4;
+}
+
+.home-page__section-heading {
+  @apply flex items-center justify-between gap-1.5 px-[5.5%];
+}
+
+.home-page__section-heading h2 {
+  @apply flex items-center gap-1.5 text-[clamp(1rem,5vw,1.45rem)] leading-tight font-bold;
+}
+
+.home-page__section-heading h2 img {
+  @apply w-[18px] brightness-[0.3];
+}
+
+.home-page__section-heading a {
+  @apply inline-flex min-h-8 shrink-0 items-center gap-1.5 text-[clamp(0.625rem,3.1vw,0.875rem)] font-medium text-terracotta-dark;
+}
+
+.home-page__section-heading a:hover {
+  @apply underline;
+}
+
+.home-page__carousel {
+  @apply flex snap-x gap-[clamp(10px,4.1vw,18px)] overflow-x-auto px-[5.5%] pt-0.5 pb-3;
+  scrollbar-width: none;
+}
+
+.home-page__carousel > li {
+  @apply w-[clamp(126px,39vw,172px)] shrink-0 snap-center;
+}
+
+.home-page__package {
+  @apply pt-[clamp(20px,8.4vw,37px)];
+}
+
+.home-page__package h2 {
+  @apply text-[clamp(1.15rem,6.3vw,1.725rem)];
+}
+
+.home-page__summary {
+  @apply mx-[5.5%] mt-[clamp(12px,5.6vw,25px)] grid grid-cols-[minmax(0,1fr)_auto_clamp(78px,28vw,123px)] items-center gap-1.5 rounded-[1.25rem] bg-sand p-2.5;
+}
+
+.home-page__previews {
+  @apply isolate flex items-center pl-0.5;
+}
+
+.home-page__previews img,
+.home-page__previews span {
+  @apply grid aspect-square w-[clamp(27px,12.1vw,54px)] shrink-0 place-content-center rounded-full border border-sand object-cover;
+}
+
+.home-page__previews img:not(:first-child),
+.home-page__previews span {
+  margin-left: clamp(-29px, -6.5vw, -18px);
+}
+
+.home-page__previews img:nth-child(1) { z-index: 3; }
+.home-page__previews img:nth-child(2) { z-index: 2; }
+.home-page__previews img:nth-child(3) { z-index: 1; }
+
+.home-page__previews span {
+  @apply bg-[#d5c6bb] pl-3 text-xs font-bold text-[#74604e];
+}
+
+.home-page__summary p {
+  @apply grid justify-items-center whitespace-nowrap text-[clamp(0.75rem,4.8vw,1.375rem)] leading-tight font-medium text-body;
+}
+
+.home-page__summary strong {
+  @apply text-[clamp(0.55rem,3.1vw,0.875rem)] font-bold;
+}
+
+.home-page__pay {
+  @apply min-h-[clamp(42px,13.2vw,58px)] rounded-[1.15rem] px-1.5 text-[clamp(0.6875rem,3.8vw,1.0625rem)];
+}
